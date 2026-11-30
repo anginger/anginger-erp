@@ -68,11 +68,11 @@ $config = [
                 'logout' => 'site/logout',
                 'health' => 'site/health',
                 // every business domain is a module with its own page + JSON API
-                '<module:product|provider|user|level|history|partner|crm|sale|purchase|stock|account|hr|leave|expense|projects|project|timesheet|discuss|calendar|event|survey|lunch|maintenance|pos|mrp|payment|delivery|barcode|quality>' => '<module>/page/index',
+                '<module:product|provider|user|level|history|partner|crm|sale|purchase|stock|account|hr|leave|expense|projects|project|timesheet|discuss|calendar|event|survey|lunch|maintenance|pos|mrp|payment|delivery|barcode|quality|recruit|applicant|mailing|shop|plm|marketing>' => '<module>/page/index',
                 // JSON API consumed by the Alpine.js frontend (fetch)
                 'api/authentic/<action:\w+>' => 'authentic/<action>',
-                'api/<module:product|provider|user|level|history|partner|crm|sale|purchase|stock|account|hr|leave|expense|projects|project|timesheet|discuss|calendar|event|survey|lunch|maintenance|pos|mrp|payment|delivery|barcode|quality>' => '<module>/api/index',
-                'api/<module:product|provider|user|level|history|partner|crm|sale|purchase|stock|account|hr|leave|expense|projects|project|timesheet|discuss|calendar|event|survey|lunch|maintenance|pos|mrp|payment|delivery|barcode|quality>/<action:\w+>' => '<module>/api/<action>',
+                'api/<module:product|provider|user|level|history|partner|crm|sale|purchase|stock|account|hr|leave|expense|projects|project|timesheet|discuss|calendar|event|survey|lunch|maintenance|pos|mrp|payment|delivery|barcode|quality|recruit|applicant|mailing|shop|plm|marketing>' => '<module>/api/index',
+                'api/<module:product|provider|user|level|history|partner|crm|sale|purchase|stock|account|hr|leave|expense|projects|project|timesheet|discuss|calendar|event|survey|lunch|maintenance|pos|mrp|payment|delivery|barcode|quality|recruit|applicant|mailing|shop|plm|marketing>/<action:[\w-]+>' => '<module>/api/<action>',
             ],
         ],
         'errorHandler' => [
@@ -113,6 +113,12 @@ $config = [
         'delivery' => 'anginger\modules\delivery\Module',
         'barcode' => 'anginger\modules\barcode\Module',
         'quality' => 'anginger\modules\quality\Module',
+        'recruit' => 'anginger\modules\recruit\Module',
+        'applicant' => 'anginger\modules\applicant\Module',
+        'mailing' => 'anginger\modules\mailing\Module',
+        'shop' => 'anginger\modules\shop\Module',
+        'plm' => 'anginger\modules\plm\Module',
+        'marketing' => 'anginger\modules\marketing\Module',
     ],
     'params' => [
         // LDAP / Active Directory login. Every value can be set via an
