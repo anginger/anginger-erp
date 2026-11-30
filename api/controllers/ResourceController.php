@@ -167,14 +167,19 @@ abstract class ResourceController extends BaseController
         return $this->badRequest();
     }
 
+    /** Ordering for actionAll; override in modules whose table has no display_name. */
+    protected function listOrder(): array
+    {
+        return ['display_name' => SORT_DESC];
+    }
+
     public function actionAll(): Response
     {
         if (!$this->requireLogin()) {
             return $this->forbidden();
         }
         $modelClass = $this->modelClass();
-        // same ordering as the old Model::batch(): display_name DESC
-        return $this->asJson($modelClass::find()->orderBy(['display_name' => SORT_DESC])->all());
+        return $this->asJson($modelClass::find()->orderBy($this->listOrder())->all());
     }
 
     /**

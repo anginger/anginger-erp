@@ -195,6 +195,17 @@ class ApiController extends BaseController
             $invoice->tw_tax_id = $partner?->vat ?? '';
             $invoice->created_time = time();
             $invoice->save(false);
+            if ((int)$order->shipping_cost > 0) {
+                $sl = new AccountMoveLine();
+                $sl->move_uuid = $invoice->uuid;
+                $sl->product_uuid = null;
+                $sl->display_name = '運費';
+                $sl->qty = 1;
+                $sl->price_unit = (int)$order->shipping_cost;
+                $sl->tax_rate = 5;
+                $sl->price_subtotal = (int)$order->shipping_cost;
+                $sl->save(false);
+            }
             foreach ($lines as $line) {
                 $ml = new AccountMoveLine();
                 $ml->move_uuid = $invoice->uuid;
@@ -260,6 +271,8 @@ class ApiController extends BaseController
             }
             $order->partner_uuid = $partner->uuid;
             $order->note = (string)($form['note'] ?? '');
+            $order->carrier_id = isset($form['carrier_id']) && $form['carrier_id'] !== '' ? intval($form['carrier_id']) : null;
+            $order->shipping_cost = isset($form['shipping_cost']) ? intval($form['shipping_cost']) : 0;
 
             SaleOrderLine::deleteAll(['order_uuid' => $order->uuid]);
             $untaxed = 0;
@@ -292,7 +305,7 @@ class ApiController extends BaseController
             }
             $order->amount_untaxed = $untaxed;
             $order->amount_tax = $tax;
-            $order->amount_total = $untaxed + $tax;
+            $order->amount_total = $untaxed + $tax + $order->shipping_cost;
             $order->save(false);
             $tx->commit();
             return $order;
