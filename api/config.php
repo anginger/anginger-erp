@@ -68,11 +68,11 @@ $config = [
                 'logout' => 'site/logout',
                 'health' => 'site/health',
                 // every business domain is a module with its own page + JSON API
-                '<module:product|provider|user|level|history>' => '<module>/page/index',
+                '<module:product|provider|user|level|history|partner|crm|sale|purchase|stock|account>' => '<module>/page/index',
                 // JSON API consumed by the Alpine.js frontend (fetch)
                 'api/authentic/<action:\w+>' => 'authentic/<action>',
-                'api/<module:product|provider|user|level|history>' => '<module>/api/index',
-                'api/<module:product|provider|user|level|history>/<action:\w+>' => '<module>/api/<action>',
+                'api/<module:product|provider|user|level|history|partner|crm|sale|purchase|stock|account>' => '<module>/api/index',
+                'api/<module:product|provider|user|level|history|partner|crm|sale|purchase|stock|account>/<action:\w+>' => '<module>/api/<action>',
             ],
         ],
         'errorHandler' => [
@@ -87,6 +87,14 @@ $config = [
         'user' => 'anginger\modules\user\Module',
         'level' => 'anginger\modules\level\Module',
         'history' => 'anginger\modules\history\Module',
+
+        // ERP core & extended business modules
+        'partner' => 'anginger\modules\partner\Module',
+        'crm' => 'anginger\modules\crm\Module',
+        'sale' => 'anginger\modules\sale\Module',
+        'purchase' => 'anginger\modules\purchase\Module',
+        'stock' => 'anginger\modules\stock\Module',
+        'account' => 'anginger\modules\account\Module',
     ],
     'params' => [
         // LDAP / Active Directory login. Every value can be set via an

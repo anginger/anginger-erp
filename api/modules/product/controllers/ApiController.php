@@ -81,5 +81,21 @@ class ApiController extends ResourceController
         $model->cost_value = intval($form['cost_value']);
         $model->sell_value = intval($form['sell_value']);
         $model->remain_amount = intval($form['remain_amount']);
+        // Extended product attributes
+        if (array_key_exists('default_code', $form)) {
+            $model->default_code = strval($form['default_code']);
+        }
+        if (array_key_exists('category_id', $form)) {
+            $model->category_id = $form['category_id'] === '' || $form['category_id'] === null ? null : intval($form['category_id']);
+        }
+        if (array_key_exists('uom_id', $form)) {
+            $model->uom_id = $form['uom_id'] === '' || $form['uom_id'] === null ? null : intval($form['uom_id']);
+        }
+        if (array_key_exists('type', $form)) {
+            $model->type = in_array($form['type'], ['product', 'service'], true) ? $form['type'] : 'product';
+        }
+        if (array_key_exists('active', $form)) {
+            $model->active = intval($form['active']);
+        }
     }
 }

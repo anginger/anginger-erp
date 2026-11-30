@@ -44,6 +44,10 @@ class Product extends ActiveRecord
             [['uuid'], 'string', 'max' => 36],
             [['display_name'], 'string', 'max' => 50],
             [['cost_value', 'sell_value', 'remain_amount'], 'integer'],
+            [['default_code'], 'string', 'max' => 64],
+            [['category_id', 'uom_id'], 'integer'],
+            [['active'], 'boolean'],
+            [['type'], 'in', 'range' => ['product', 'service']],
         ];
     }
 }
